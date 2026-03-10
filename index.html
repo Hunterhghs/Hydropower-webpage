@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydropower | Clean Technology</title>
+    <meta name="description" content="Explore hydropower as a clean technology — the world's largest source of renewable electricity. Learn about dam systems, run-of-river, pumped storage, and the future of water-based energy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="#06b6d4" stroke-width="2" fill="none"/>
+                    <path d="M12 28 C12 28 14 16 20 12 C26 16 28 28 28 28" stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M16 28 C16 28 17 20 20 17 C23 20 24 28 24 28" stroke="#22d3ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <line x1="10" y1="30" x2="30" y2="30" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>HydroPower</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#technology" class="nav-link">Technology</a>
+                <a href="#benefits" class="nav-link">Benefits</a>
+                <a href="#global" class="nav-link">Global Impact</a>
+                <a href="#economics" class="nav-link">Economics</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+                <a href="#future" class="nav-link">Future</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="water-animation" id="waterAnimation"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Clean Technology Series</p>
+            <h1 class="hero-title">
+                The Power of<br>
+                <span class="gradient-text">Flowing Water</span>
+            </h1>
+            <p class="hero-description">
+                Hydropower is the world's largest source of renewable electricity, harnessing the kinetic energy of water to generate clean, reliable power for billions of people across the globe.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="4300">0</span><span class="hero-stat-suffix">TWh</span>
+                    <span class="hero-stat-label">Annual Generation</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="15">0</span><span class="hero-stat-suffix">%</span>
+                    <span class="hero-stat-label">Global Electricity</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" data-target="160">0</span><span class="hero-stat-suffix">+</span>
+                    <span class="hero-stat-label">Countries Using</span>
+                </div>
+            </div>
+            <a href="#overview" class="hero-cta">
+                Explore Hydropower
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <svg class="dam-illustration" viewBox="0 0 400 350" fill="none">
+                <!-- Water behind dam -->
+                <path d="M0 80 Q50 75 100 80 Q150 85 200 80 L200 200 L0 200 Z" fill="url(#waterGrad)" opacity="0.6"/>
+                <!-- Dam structure -->
+                <path d="M160 60 L200 60 L220 200 L140 200 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+                <path d="M165 70 L195 70 L212 190 L148 190 Z" fill="#0f172a" stroke="#0e7490" stroke-width="0.5"/>
+                <!-- Dam detail lines -->
+                <line x1="155" y1="100" x2="205" y2="100" stroke="#06b6d4" stroke-width="0.5" opacity="0.5"/>
+                <line x1="150" y1="130" x2="210" y2="130" stroke="#06b6d4" stroke-width="0.5" opacity="0.5"/>
+                <line x1="145" y1="160" x2="215" y2="160" stroke="#06b6d4" stroke-width="0.5" opacity="0.5"/>
+                <!-- Turbine house -->
+                <rect x="220" y="160" width="60" height="40" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+                <circle cx="250" cy="180" r="12" stroke="#22d3ee" stroke-width="1.5" fill="none"/>
+                <line x1="250" y1="168" x2="250" y2="192" stroke="#22d3ee" stroke-width="1" class="turbine-spin"/>
+                <line x1="238" y1="180" x2="262" y2="180" stroke="#22d3ee" stroke-width="1" class="turbine-spin"/>
+                <!-- Water outflow -->
+                <path d="M280 185 Q320 185 340 190 Q360 195 400 200" stroke="#06b6d4" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="6 4" class="water-flow"/>
+                <path d="M280 190 Q320 192 340 198 Q360 204 400 210" stroke="#0891b2" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="4 6" class="water-flow"/>
+                <!-- Power lines -->
+                <line x1="250" y1="160" x2="250" y2="120" stroke="#06b6d4" stroke-width="1.5"/>
+                <line x1="240" y1="120" x2="260" y2="120" stroke="#06b6d4" stroke-width="1.5"/>
+                <polyline points="260,120 300,100 340,105 380,95" stroke="#f59e0b" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+                <!-- Mountains -->
+                <path d="M0 100 L40 40 L80 90 L120 30 L160 60 L160 200 L0 200 Z" fill="#0f172a" opacity="0.5"/>
+                <!-- Ground -->
+                <rect x="0" y="200" width="400" height="150" fill="#0f172a"/>
+                <line x1="0" y1="200" x2="400" y2="200" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+                <defs>
+                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#0891b2" stop-opacity="0.6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="section" id="overview">
+        <div class="container">
+            <p class="section-label fade-in">Understanding Hydropower</p>
+            <h2 class="section-title fade-in">Water in Motion,<br><span class="gradient-text">Energy Unleashed</span></h2>
+            <p class="section-description fade-in">
+                Hydropower converts the gravitational potential energy of water into electricity. As water flows from higher to lower elevations, it spins turbines connected to generators, producing clean electricity without burning fossil fuels.
+            </p>
+            <div class="overview-grid">
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <circle cx="24" cy="24" r="10"/>
+                            <path d="M24 8v6M24 34v6M8 24h6M34 24h6M12 12l4 4M32 32l4 4M12 36l4-4M32 16l4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="overview-card-title">Renewable Resource</h3>
+                    <p class="overview-card-text">Water is continuously replenished through the natural hydrological cycle, making hydropower a truly renewable and sustainable energy source.</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M8 40 L16 28 L24 32 L32 18 L40 10"/>
+                            <path d="M8 40 h32" stroke-opacity="0.4"/>
+                            <circle cx="16" cy="28" r="2" fill="#06b6d4"/>
+                            <circle cx="24" cy="32" r="2" fill="#06b6d4"/>
+                            <circle cx="32" cy="18" r="2" fill="#06b6d4"/>
+                            <circle cx="40" cy="10" r="2" fill="#06b6d4"/>
+                        </svg>
+                    </div>
+                    <h3 class="overview-card-title">Proven Technology</h3>
+                    <p class="overview-card-text">With over 100 years of development, hydropower is the most mature and reliable form of renewable energy, delivering consistent baseload power worldwide.</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M24 6 L24 10 M24 38 L24 42 M6 24 L10 24 M38 24 L42 24"/>
+                            <circle cx="24" cy="24" r="14"/>
+                            <path d="M18 24 L22 28 L30 18" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="overview-card-title">Low Emissions</h3>
+                    <p class="overview-card-text">Hydropower produces minimal greenhouse gas emissions during operation, with lifecycle emissions among the lowest of any electricity generation technology.</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <rect x="10" y="20" width="28" height="18" rx="3"/>
+                            <path d="M18 20 V14 a6 6 0 0 1 12 0 V20"/>
+                            <circle cx="24" cy="30" r="3" fill="#06b6d4"/>
+                        </svg>
+                    </div>
+                    <h3 class="overview-card-title">Energy Storage</h3>
+                    <p class="overview-card-text">Pumped-storage hydropower acts as a giant battery, storing energy during low demand and releasing it during peak hours to stabilize the electrical grid.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="section section-alt" id="technology">
+        <div class="container">
+            <p class="section-label fade-in">How It Works</p>
+            <h2 class="section-title fade-in">Types of<br><span class="gradient-text">Hydropower Systems</span></h2>
+            <p class="section-description fade-in">
+                From massive dams spanning river valleys to small run-of-river installations, hydropower technology comes in many forms, each suited to different geographies and energy needs.
+            </p>
+
+            <div class="tech-cards">
+                <!-- Conventional Dam -->
+                <div class="tech-card fade-in">
+                    <div class="tech-card-visual">
+                        <svg viewBox="0 0 300 180" fill="none">
+                            <rect x="0" y="140" width="300" height="40" fill="#0f172a"/>
+                            <path d="M0 60 Q75 55 150 60 L150 140 L0 140 Z" fill="#06b6d4" opacity="0.15"/>
+                            <path d="M120 40 L150 40 L170 140 L100 140 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+                            <rect x="170" y="110" width="40" height="30" rx="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1"/>
+                            <circle cx="190" cy="125" r="8" stroke="#22d3ee" stroke-width="1.5" fill="none"/>
+                            <path d="M210 125 Q240 125 260 130 Q280 135 300 140" stroke="#06b6d4" stroke-width="1.5" fill="none" opacity="0.5" stroke-dasharray="4 3"/>
+                            <path d="M0 70 L30 30 L60 65 L90 20 L120 40" fill="#0f172a" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div class="tech-card-content">
+                        <span class="tech-card-badge">Most Common</span>
+                        <h3 class="tech-card-title">Conventional Dam</h3>
+                        <p class="tech-card-text">
+                            Impoundment facilities use a dam to store river water in a reservoir. Water released from the reservoir flows through turbines to generate electricity. The dam creates a height difference (head) that determines the energy potential.
+                        </p>
+                        <ul class="tech-card-features">
+                            <li>Large-scale energy production (up to 22,500 MW)</li>
+                            <li>Water supply and flood control benefits</li>
+                            <li>Long operational lifespan (50–100+ years)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Run-of-River -->
+                <div class="tech-card fade-in">
+                    <div class="tech-card-visual">
+                        <svg viewBox="0 0 300 180" fill="none">
+                            <rect x="0" y="140" width="300" height="40" fill="#0f172a"/>
+                            <path d="M0 100 Q50 95 100 100 Q150 105 200 100 Q250 95 300 100 L300 140 L0 140Z" fill="#06b6d4" opacity="0.12"/>
+                            <path d="M0 110 Q50 108 100 112 Q150 116 200 112 Q250 108 300 110 L300 140 L0 140Z" fill="#06b6d4" opacity="0.08"/>
+                            <rect x="130" y="90" width="40" height="50" rx="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+                            <circle cx="150" cy="115" r="10" stroke="#22d3ee" stroke-width="1.5" fill="none"/>
+                            <line x1="150" y1="105" x2="150" y2="125" stroke="#22d3ee" stroke-width="1"/>
+                            <line x1="140" y1="115" x2="160" y2="115" stroke="#22d3ee" stroke-width="1"/>
+                            <path d="M100 105 L130 105" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <path d="M170 115 L200 115" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <line x1="150" y1="90" x2="150" y2="60" stroke="#06b6d4" stroke-width="1"/>
+                            <polyline points="140,60 160,60" stroke="#06b6d4" stroke-width="1.5"/>
+                            <polyline points="160,60 200,50 240,55 280,45" stroke="#f59e0b" stroke-width="0.8" fill="none" stroke-dasharray="3 3"/>
+                        </svg>
+                    </div>
+                    <div class="tech-card-content">
+                        <span class="tech-card-badge badge-green">Eco-Friendly</span>
+                        <h3 class="tech-card-title">Run-of-River</h3>
+                        <p class="tech-card-text">
+                            These systems channel a portion of a river's flow through turbines without requiring a large dam or reservoir. They rely on the natural flow and elevation drop of the river, making them less disruptive to ecosystems.
+                        </p>
+                        <ul class="tech-card-features">
+                            <li>Minimal environmental disruption</li>
+                            <li>Lower construction costs</li>
+                            <li>Suitable for remote communities</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pumped Storage -->
+                <div class="tech-card fade-in">
+                    <div class="tech-card-visual">
+                        <svg viewBox="0 0 300 180" fill="none">
+                            <rect x="0" y="140" width="300" height="40" fill="#0f172a"/>
+                            <!-- Upper reservoir -->
+                            <ellipse cx="80" cy="50" rx="55" ry="15" fill="#06b6d4" opacity="0.2" stroke="#06b6d4" stroke-width="1"/>
+                            <text x="80" y="54" text-anchor="middle" fill="#06b6d4" font-size="9" font-family="Inter">Upper</text>
+                            <!-- Lower reservoir -->
+                            <ellipse cx="220" cy="120" rx="55" ry="15" fill="#06b6d4" opacity="0.2" stroke="#06b6d4" stroke-width="1"/>
+                            <text x="220" y="124" text-anchor="middle" fill="#06b6d4" font-size="9" font-family="Inter">Lower</text>
+                            <!-- Pipes -->
+                            <line x1="120" y1="60" x2="180" y2="110" stroke="#0891b2" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="125" y1="55" x2="185" y2="105" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Arrows -->
+                            <polygon points="175,108 185,105 178,100" fill="#22d3ee"/>
+                            <polygon points="130,57 120,60 127,65" fill="#a78bfa"/>
+                            <!-- Labels -->
+                            <text x="170" y="75" fill="#22d3ee" font-size="8" font-family="Inter" transform="rotate(-30, 170, 75)">Generate</text>
+                            <text x="125" y="92" fill="#a78bfa" font-size="8" font-family="Inter" transform="rotate(-30, 125, 92)">Pump</text>
+                            <!-- Turbine icon -->
+                            <circle cx="150" cy="85" r="10" stroke="#22d3ee" stroke-width="1.5" fill="#0f172a"/>
+                            <line x1="150" y1="75" x2="150" y2="95" stroke="#22d3ee" stroke-width="1"/>
+                            <line x1="140" y1="85" x2="160" y2="85" stroke="#22d3ee" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="tech-card-content">
+                        <span class="tech-card-badge badge-purple">Energy Storage</span>
+                        <h3 class="tech-card-title">Pumped-Storage</h3>
+                        <p class="tech-card-text">
+                            The largest form of grid energy storage. Water is pumped to an upper reservoir during low-demand periods using surplus electricity, then released back through turbines to generate power during peak demand.
+                        </p>
+                        <ul class="tech-card-features">
+                            <li>Up to 95% round-trip efficiency</li>
+                            <li>Grid balancing and peak shaving</li>
+                            <li>Enables greater renewable integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How a Turbine Works -->
+            <div class="turbine-explainer fade-in">
+                <h3 class="turbine-title">Core Components</h3>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <div class="component-number">01</div>
+                        <h4>Reservoir / Intake</h4>
+                        <p>Water is collected in a reservoir behind a dam or diverted from a river through an intake structure.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-number">02</div>
+                        <h4>Penstock</h4>
+                        <p>A pressurized pipeline that channels water downhill from the reservoir to the turbine at high velocity.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-number">03</div>
+                        <h4>Turbine</h4>
+                        <p>The force of moving water spins the turbine blades. Common types include Francis, Kaplan, and Pelton turbines.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-number">04</div>
+                        <h4>Generator</h4>
+                        <p>Connected to the turbine shaft, the generator converts rotational energy into electrical energy through electromagnetic induction.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-number">05</div>
+                        <h4>Transformer</h4>
+                        <p>Steps up the voltage of the generated electricity for efficient long-distance transmission through power lines.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-number">06</div>
+                        <h4>Tailrace</h4>
+                        <p>The channel that carries water away from the turbine and returns it downstream to the river system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section" id="benefits">
+        <div class="container">
+            <p class="section-label fade-in">Why Hydropower</p>
+            <h2 class="section-title fade-in">Clean Energy<br><span class="gradient-text">Benefits</span></h2>
+            <p class="section-description fade-in">
+                Hydropower offers a unique combination of environmental, economic, and social advantages that make it a cornerstone of the global clean energy transition.
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M20 4 C20 4 8 14 8 22 A12 12 0 0 0 32 22 C32 14 20 4 20 4Z"/>
+                            <path d="M20 16 v10 M16 22 h8" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Zero Fuel Costs</h3>
+                    <p class="benefit-text">Water is free. Unlike fossil fuel plants, hydropower facilities have no ongoing fuel expenses, resulting in predictable and low operating costs over decades.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M6 34 L14 22 L20 26 L28 14 L34 8"/>
+                            <path d="M28 8 h6 v6"/>
+                            <line x1="6" y1="34" x2="34" y2="34" stroke-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Grid Stability</h3>
+                    <p class="benefit-text">Hydropower can ramp up from zero to full output in minutes, providing essential grid flexibility to balance intermittent solar and wind generation.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <circle cx="20" cy="20" r="14"/>
+                            <path d="M14 20 L18 24 L26 16" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">High Reliability</h3>
+                    <p class="benefit-text">Modern hydropower plants achieve availability factors above 95%, operating reliably for decades with minimal downtime and maintenance requirements.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M20 6 L20 14 L26 10 Z" fill="#06b6d4" opacity="0.3"/>
+                            <circle cx="20" cy="22" r="12"/>
+                            <path d="M12 22 Q16 16 20 22 Q24 28 28 22"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Flood Control</h3>
+                    <p class="benefit-text">Dams and reservoirs help manage water flow, reducing flood risk in downstream communities while storing water for agriculture and municipal use during dry periods.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M8 32 L8 16 L20 8 L32 16 L32 32 Z"/>
+                            <rect x="16" y="22" width="8" height="10"/>
+                            <circle cx="20" cy="14" r="2" fill="#06b6d4"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Long Lifespan</h3>
+                    <p class="benefit-text">Hydropower infrastructure typically operates for 50 to 100 years, far exceeding the lifespan of most other energy generation technologies.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <circle cx="20" cy="14" r="6"/>
+                            <path d="M8 34 C8 26 14 22 20 22 C26 22 32 26 32 34"/>
+                            <path d="M26 14 L32 10 M26 10 L32 14" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Job Creation</h3>
+                    <p class="benefit-text">Hydropower projects create thousands of construction and permanent operations jobs, often in rural areas where economic opportunities are limited.</p>
+                </div>
+            </div>
+
+            <!-- Featured Benefit -->
+            <div class="benefit-featured fade-in">
+                <div class="benefit-featured-content">
+                    <h3 class="benefit-featured-title">The Backbone of Renewable Energy</h3>
+                    <p class="benefit-featured-text">
+                        Hydropower generates more electricity than all other renewable sources combined. Its ability to store energy through pumped-storage systems makes it the perfect partner for variable renewables like wind and solar, ensuring a stable, clean electricity supply around the clock.
+                    </p>
+                    <div class="benefit-featured-stats">
+                        <div class="featured-stat">
+                            <span class="featured-stat-value" data-target="90">0</span><span class="featured-stat-suffix">%</span>
+                            <span class="featured-stat-label">Efficiency rate of modern turbines</span>
+                        </div>
+                        <div class="featured-stat">
+                            <span class="featured-stat-value" data-target="50">0</span><span class="featured-stat-suffix">+</span>
+                            <span class="featured-stat-label">Year average operational lifespan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Impact Section -->
+    <section class="section section-alt" id="global">
+        <div class="container">
+            <p class="section-label fade-in">Worldwide Reach</p>
+            <h2 class="section-title fade-in">Global<br><span class="gradient-text">Hydropower Leaders</span></h2>
+            <p class="section-description fade-in">
+                Hydropower is deployed across every continent, with some nations generating the majority of their electricity from water. These are the world's top producers.
+            </p>
+
+            <div class="global-content">
+                <div class="leaders-list fade-in">
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">01</span>
+                            <span class="leader-name">China</span>
+                            <span class="leader-value">1,302 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="100"></div>
+                        </div>
+                    </div>
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">02</span>
+                            <span class="leader-name">Brazil</span>
+                            <span class="leader-value">432 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="33"></div>
+                        </div>
+                    </div>
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">03</span>
+                            <span class="leader-name">Canada</span>
+                            <span class="leader-value">381 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="29"></div>
+                        </div>
+                    </div>
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">04</span>
+                            <span class="leader-name">United States</span>
+                            <span class="leader-value">260 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="20"></div>
+                        </div>
+                    </div>
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">05</span>
+                            <span class="leader-name">Russia</span>
+                            <span class="leader-value">215 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="16.5"></div>
+                        </div>
+                    </div>
+                    <div class="leader-item">
+                        <div class="leader-info">
+                            <span class="leader-rank">06</span>
+                            <span class="leader-name">India</span>
+                            <span class="leader-value">168 TWh</span>
+                        </div>
+                        <div class="leader-bar-container">
+                            <div class="leader-bar" data-width="13"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-stats fade-in">
+                    <div class="impact-stat-card">
+                        <div class="impact-stat-value" data-target="1400">0</div>
+                        <div class="impact-stat-suffix">GW</div>
+                        <div class="impact-stat-label">Global Installed Capacity</div>
+                    </div>
+                    <div class="impact-stat-card">
+                        <div class="impact-stat-value" data-target="100">0</div>
+                        <div class="impact-stat-suffix">%</div>
+                        <div class="impact-stat-label">Norway's electricity from hydro</div>
+                    </div>
+                    <div class="impact-stat-card">
+                        <div class="impact-stat-value" data-target="22500">0</div>
+                        <div class="impact-stat-suffix">MW</div>
+                        <div class="impact-stat-label">Three Gorges Dam capacity</div>
+                    </div>
+                    <div class="impact-stat-card">
+                        <div class="impact-stat-value" data-target="62">0</div>
+                        <div class="impact-stat-suffix">%</div>
+                        <div class="impact-stat-label">Share of global renewables</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Economics Section -->
+    <section class="section" id="economics">
+        <div class="container">
+            <p class="section-label fade-in">The Economics</p>
+            <h2 class="section-title fade-in">Cost &<br><span class="gradient-text">Competitiveness</span></h2>
+            <p class="section-description fade-in">
+                Hydropower is one of the most cost-effective sources of electricity. High upfront capital costs are offset by extremely low operating expenses and multi-decade operational lifespans.
+            </p>
+
+            <div class="economics-content">
+                <div class="cost-comparison fade-in">
+                    <h3 class="cost-title">Levelized Cost of Energy (LCOE) Comparison</h3>
+                    <p class="cost-subtitle">USD per MWh — lower is better</p>
+                    <div class="cost-bars">
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Hydropower (large)</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill hydro" data-width="25">
+                                    <span class="cost-bar-value">$25</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Onshore Wind</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill wind" data-width="35">
+                                    <span class="cost-bar-value">$35</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Solar PV (Utility)</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill solar" data-width="40">
+                                    <span class="cost-bar-value">$40</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Natural Gas</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill gas" data-width="60">
+                                    <span class="cost-bar-value">$60</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Nuclear</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill nuclear" data-width="75">
+                                    <span class="cost-bar-value">$75</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cost-bar-item">
+                            <div class="cost-bar-label">Coal</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill coal" data-width="90">
+                                    <span class="cost-bar-value">$90</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="economics-cards fade-in">
+                    <div class="econ-card">
+                        <div class="econ-icon">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="#06b6d4" stroke-width="2">
+                                <circle cx="16" cy="16" r="12"/>
+                                <path d="M16 10 v12 M12 14 h8 M12 18 h8"/>
+                            </svg>
+                        </div>
+                        <h4>Low O&M Costs</h4>
+                        <p>Operating costs are typically 2–4% of initial investment per year, far below thermal power plants.</p>
+                    </div>
+                    <div class="econ-card">
+                        <div class="econ-icon">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="#06b6d4" stroke-width="2">
+                                <rect x="4" y="8" width="24" height="16" rx="2"/>
+                                <path d="M4 14 h24"/>
+                                <rect x="8" y="18" width="8" height="3" rx="1"/>
+                            </svg>
+                        </div>
+                        <h4>Revenue Streams</h4>
+                        <p>Beyond electricity, dams generate revenue from water supply, irrigation, flood control, and recreation.</p>
+                    </div>
+                    <div class="econ-card">
+                        <div class="econ-icon">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="#06b6d4" stroke-width="2">
+                                <path d="M6 26 L6 14 L16 6 L26 14 L26 26"/>
+                                <path d="M6 26 h20"/>
+                                <rect x="13" y="18" width="6" height="8"/>
+                            </svg>
+                        </div>
+                        <h4>Community Value</h4>
+                        <p>Hydropower infrastructure supports local economies through jobs, tax revenue, and improved water management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section class="section section-alt" id="challenges">
+        <div class="container">
+            <p class="section-label fade-in">Considerations</p>
+            <h2 class="section-title fade-in">Challenges &<br><span class="gradient-text">Solutions</span></h2>
+            <p class="section-description fade-in">
+                While hydropower is a critical clean energy resource, it faces environmental and social challenges that must be thoughtfully addressed for sustainable development.
+            </p>
+
+            <div class="challenges-grid">
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <path d="M16 4 C16 4 6 12 6 20 A10 10 0 0 0 26 20 C26 12 16 4 16 4Z"/>
+                            <path d="M12 22 Q16 16 20 22"/>
+                        </svg>
+                        <h3>Ecosystem Impact</h3>
+                    </div>
+                    <p class="challenge-text">Large dams can alter river ecosystems, disrupt fish migration patterns, change water temperatures, and affect downstream sediment flow, impacting aquatic habitats.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Fish ladders, environmental flow requirements, run-of-river designs, sediment management systems, and ecological monitoring programs.
+                    </div>
+                </div>
+
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="22" cy="12" r="5"/>
+                            <path d="M6 28 C6 22 10 20 12 20"/>
+                            <path d="M26 28 C26 22 24 20 22 20"/>
+                            <path d="M12 20 C14 20 20 20 22 20"/>
+                        </svg>
+                        <h3>Community Displacement</h3>
+                    </div>
+                    <p class="challenge-text">Reservoir creation can require the relocation of communities, flooding of agricultural land, and loss of cultural heritage sites in the impoundment area.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Comprehensive resettlement programs, community benefit-sharing agreements, smaller-scale designs, and thorough social impact assessments.
+                    </div>
+                </div>
+
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <circle cx="16" cy="10" r="6"/>
+                            <path d="M16 16 v8"/>
+                            <path d="M10 28 h12"/>
+                            <path d="M8 10 L6 8 M24 10 L26 8 M16 4 L16 2"/>
+                        </svg>
+                        <h3>Climate Vulnerability</h3>
+                    </div>
+                    <p class="challenge-text">Climate change is altering precipitation patterns and increasing drought frequency, which can reduce water availability and hydropower generation capacity in some regions.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Diversified energy portfolios, improved water management, climate-resilient dam design, and adaptive reservoir operations.
+                    </div>
+                </div>
+
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <rect x="6" y="14" width="20" height="12" rx="2"/>
+                            <path d="M10 14 V10 a6 6 0 0 1 12 0 V14"/>
+                            <circle cx="16" cy="21" r="2" fill="#f59e0b"/>
+                            <line x1="16" y1="23" x2="16" y2="24"/>
+                        </svg>
+                        <h3>High Capital Costs</h3>
+                    </div>
+                    <p class="challenge-text">Building large dams requires massive upfront investment, long construction timelines (often 5–10 years), and complex environmental permitting processes.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Public-private partnerships, international development financing, modular small-hydro designs, and modernizing existing infrastructure.
+                    </div>
+                </div>
+
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <path d="M4 28 L16 4 L28 28 Z"/>
+                            <line x1="16" y1="14" x2="16" y2="20"/>
+                            <circle cx="16" cy="24" r="1" fill="#f59e0b"/>
+                        </svg>
+                        <h3>Reservoir Emissions</h3>
+                    </div>
+                    <p class="challenge-text">In tropical regions, reservoirs can produce methane emissions from decomposing organic matter in flooded areas, partially offsetting the climate benefits.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Clearing vegetation before flooding, selecting appropriate sites, methane capture technology, and favoring run-of-river designs in tropical regions.
+                    </div>
+                </div>
+
+                <div class="challenge-card fade-in">
+                    <div class="challenge-header">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="#f59e0b" stroke-width="2" width="28" height="28">
+                            <rect x="4" y="6" width="24" height="20" rx="3"/>
+                            <path d="M4 12 h24"/>
+                            <path d="M10 18 h4 M10 22 h8"/>
+                        </svg>
+                        <h3>Dam Safety</h3>
+                    </div>
+                    <p class="challenge-text">Aging dam infrastructure requires continuous monitoring and maintenance to ensure structural integrity. Dam failures, though rare, can have catastrophic consequences.</p>
+                    <div class="challenge-solution">
+                        <span class="solution-label">Solutions:</span> Regular inspections, advanced monitoring sensors, updated safety standards, and investing in dam rehabilitation programs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Section -->
+    <section class="section" id="future">
+        <div class="container">
+            <p class="section-label fade-in">Looking Ahead</p>
+            <h2 class="section-title fade-in">The Future of<br><span class="gradient-text">Hydropower</span></h2>
+            <p class="section-description fade-in">
+                Hydropower continues to evolve with new technologies, modernization of existing facilities, and innovative approaches that balance energy needs with environmental stewardship.
+            </p>
+
+            <div class="future-timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Modernization & Upgrades</h3>
+                        <p>Many existing dams were built decades ago without power generation. Retrofitting these structures with modern turbines could add over 12 GW of capacity in the US alone, generating clean energy without building new dams.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Small & Micro Hydropower</h3>
+                        <p>Small-scale hydro systems (under 10 MW) are expanding rapidly, providing decentralized clean energy to rural communities worldwide. These projects have lower environmental impact and faster construction timelines.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Pumped-Storage Expansion</h3>
+                        <p>As solar and wind capacity grow, pumped-storage hydropower is experiencing a renaissance. Over 60 GW of new pumped-storage capacity is under development globally to support grid stability.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Digital & AI Integration</h3>
+                        <p>Digital twins, AI-powered forecasting, and IoT sensors are transforming hydropower operations, enabling predictive maintenance, optimized water management, and increased generation efficiency.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Marine & Tidal Energy</h3>
+                        <p>Emerging technologies harness the kinetic energy of ocean tides, waves, and currents. While still in early stages, marine hydropower could unlock vast new sources of predictable clean energy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="innovation-cards">
+                <div class="innovation-card fade-in">
+                    <div class="innovation-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <rect x="8" y="8" width="32" height="32" rx="6"/>
+                            <path d="M18 24 L22 28 L30 18"/>
+                        </svg>
+                    </div>
+                    <h4>Fish-Friendly Turbines</h4>
+                    <p>New turbine designs reduce fish mortality by up to 98%, allowing sustainable hydropower generation alongside healthy aquatic ecosystems.</p>
+                </div>
+                <div class="innovation-card fade-in">
+                    <div class="innovation-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <circle cx="24" cy="24" r="16"/>
+                            <path d="M24 14 v6 l4 4"/>
+                            <circle cx="24" cy="24" r="2" fill="#06b6d4"/>
+                        </svg>
+                    </div>
+                    <h4>Variable-Speed Technology</h4>
+                    <p>Advanced variable-speed turbines improve efficiency by 3–5% and allow better response to changing grid demands and water conditions.</p>
+                </div>
+                <div class="innovation-card fade-in">
+                    <div class="innovation-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <path d="M24 8 L38 18 L38 34 L24 40 L10 34 L10 18 Z"/>
+                            <path d="M24 8 L24 40 M10 18 L38 34 M38 18 L10 34" stroke-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h4>Floating Solar-Hydro</h4>
+                    <p>Installing floating solar panels on reservoirs combines two renewable technologies, reducing evaporation while increasing total energy output from existing infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2 class="cta-title">Hydropower: Powering a<br><span class="gradient-text">Sustainable Future</span></h2>
+                <p class="cta-text">
+                    From ancient water wheels to modern mega-dams, humanity has harnessed the power of water for millennia. Today, hydropower remains the world's most important renewable energy source and a critical pillar in the fight against climate change.
+                </p>
+                <div class="cta-links">
+                    <a href="https://www.hydropower.org/" target="_blank" rel="noopener noreferrer" class="cta-link">
+                        International Hydropower Association
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 7 L13 7 L13 13 M13 7 L5 15"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.irena.org/Energy-Transition/Technology/Hydropower" target="_blank" rel="noopener noreferrer" class="cta-link">
+                        IRENA Hydropower Resources
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 7 L13 7 L13 13 M13 7 L5 15"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.energy.gov/eere/water/hydropower-basics" target="_blank" rel="noopener noreferrer" class="cta-link">
+                        U.S. DOE Hydropower
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 7 L13 7 L13 13 M13 7 L5 15"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="#06b6d4" stroke-width="2" fill="none"/>
+                        <path d="M12 28 C12 28 14 16 20 12 C26 16 28 28 28 28" stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M16 28 C16 28 17 20 20 17 C23 20 24 28 24 28" stroke="#22d3ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <line x1="10" y1="30" x2="30" y2="30" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>HydroPower — Clean Technology</span>
+                </div>
+                <p class="footer-copy">&copy; 2026 Clean Technology Education. Built for a sustainable future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
